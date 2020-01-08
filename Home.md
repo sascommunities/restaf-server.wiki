@@ -1,5 +1,10 @@
 # @sassoftware/restaf-server - web server in nodejs for SAS Viya Applications
 
+## Version
+
+```text
+Version 7.1.x
+```
 This server is designed for use with SAS Viya. It is customized using the env file and the Dockerfile.
 
 The following authentication schemes are supported:
@@ -15,10 +20,12 @@ There are no known breaking changes with this re-organization of the package. Pl
 
 ---
 
-## Version
+## Install
 
-```text
-Version 7.1.x
 ```
+npm install @sassoftware/restaf-server
+```
+
+
 
 
