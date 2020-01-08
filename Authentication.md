@@ -45,14 +45,14 @@ A typical env file is shown below
 
 ```env
 VIYA_SERVER
-CLIENTID=callback
+CLIENTID=your-clientid 
 APPENTRY=index.html
-APPPORT=5000
+APPPORT= <if you need it to be something other than 8080> 
 ```
 
 - VIYA_SERVER: The Viya Server(http://...) can be set here or thru environment variables
 - APPENTRY: On successful authentication the user will be redirected to the entry specified by APPENTRY. 
-- APPPORT: If not set here it will default to the value set by EXPOSE in the docker file. This should be sufficient for testing.  When running in docker do not set this value. Instead use the -p myport:8080 on your run command
+- APPPORT: If not set here it will default to the value set by EXPOSE in the docker file. This should be sufficient for testing and a good thing when running in Docker. When running in docker override the default 8080 either in the docker run command or in the Dockercompose file.
 
 ### Dockerfile
 
