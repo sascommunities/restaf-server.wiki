@@ -50,5 +50,3 @@ console.log(x);
 return x;
 ```
 
-
-
