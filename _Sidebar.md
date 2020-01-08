@@ -3,7 +3,7 @@
 - [Execution][Execution]
 
 - [Configuration][Configuration]
-- [configuring env and dockerfile][Authentication]
+    - [Configuring env and Dockerfile][Authentication]
 
 
 [Execution]: https://github.com/sassoftware/restaf-server/wiki/Execution
