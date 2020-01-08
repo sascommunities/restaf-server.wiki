@@ -88,5 +88,5 @@ This is the directory where restaf can find the static assets of your app. This 
 
 After a successful logon restaf will redirect to this entry specified via APPLOC.
 
-### A note to current restaf-server users
+
 
