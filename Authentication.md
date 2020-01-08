@@ -21,29 +21,56 @@ Examples of the env and Dockerfile for this scenario are here
 
 The key values are the EXPOSE for port number and the APPENTRY.
 
+
+
+
+## Implicit authentication
+
+Starting with this release always set your clientid callback as follows:
+```
+http://yourip:yourport/callback
+ex:
+http://localhost:8080/callback
+```
+restaf-server will handle the callback and redirect to APPENTRY.
+
+The previous behavior will still work - so no need to change immediately.
+
 To use this scenario modify these files as follows:
 
 ### env file
 
 This is primarily used to override the values set in Dockerfile. Setting CLIENTID here is a good practice.
+A typical env file is shown below
 
-1. Set the CLIENTID to your implicit flow clientid
+```env
+VIYA_SERVER
+CLIENTID=callback
+APPENTRY=index.html
+APPPORT=5000
+```
 
-### Docker file
+- VIYA_SERVER: The Viya Server(http://...) can be set here or thru environment variables
+- APPENTRY: On successful authentication the user will be redirected to the entry specified by APPENTRY. 
+- APPPORT: If not set here it will default to the value set by EXPOSE in the docker file. This should be sufficient for testing.  When running in docker do not set this value. Instead use the -p myport:8080 on your run command
 
-1. Set the EXPOSE port to your desired port no.
+### Dockerfile
+
+This is your standard Dockerfile
+
+1. Set the EXPOSE port to your desired port no. Set to 8080 when running in a docker container.
 2. Set the following to suit your needs
 
 ```docker
-ENV APPHOST=localhost
-ENV APPNAME=viyaapp
-ENV APPLOC=./public
-ENV APPENTRY=index.html
+ENV APPHOST=<see note below>
+ENV APPNAME=<see note below>
+ENV APPLOC= typically ./public but it is where your assets are>
+ENV APPENTRY=index.html or whatever your main entry is
 ```
 
 ### APPNAME
 
-Assign a meaninful name for your app.
+Assign a meaningful name for your app.
 
 ### APPHOST
 
@@ -60,3 +87,6 @@ This is the directory where restaf can find the static assets of your app. This 
 ### APPENTRY
 
 After a successful logon restaf will redirect to this entry specified via APPLOC.
+
+### A note to current restaf-server users
+
