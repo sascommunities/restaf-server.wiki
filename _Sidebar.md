@@ -1,8 +1,9 @@
 # Table of Contents
 
 - [Execution][Execution]
-- [Authentication][Authentication]
+
 - [Configuration][Configuration]
+- [configuring env and dockerfile][Authentication]
 
 
 [Execution]: https://github.com/sassoftware/restaf-server/wiki/Execution
