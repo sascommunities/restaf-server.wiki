@@ -20,9 +20,9 @@ The env and docker options are processed in the following order:
    3. If you want to set the values of some or all environment variables using some system script(ex: your Viya Server url) then do one of the following:
       - do not set that value in either of the files
       - set the value to empty as shown below:
-
-        MYENV= 
-
+         - In Dockerfile: MYENV= 
+         - In env file: MYENV
+     
 The recommended approach is:
 
 1. Use dockerfile  to specify values that are usually not overridden by users and is not a violation of **security policies**.
