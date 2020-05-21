@@ -13,13 +13,6 @@ The following authentication schemes are supported:
 2. Implicit flow     - Implicit flow authentication flow is supported.
 3. Authorization_code - (coming soon). This will be supported with a planned SAS Viya 3.5 maintenance release.
 
----
-
-**Note: The current production version of restaf-server is restaf-server@6.11.2. All future versions will be scoped to sassoftware.
-There are no known breaking changes with this re-organization of the package. Please report if you see any issues and it will be addressed immediately.**
-
----
-
 ## Install
 
 ```
