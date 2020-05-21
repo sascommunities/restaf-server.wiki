@@ -3,7 +3,7 @@
 ## Version
 
 ```text
-Version 7.1.x
+Version 8.x.x
 ```
 This server is designed for use with SAS Viya. It is customized using the env file and the Dockerfile.
 
