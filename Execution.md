@@ -11,7 +11,8 @@ npx restaf-server  --docker=your-docker-file --env=your-env-file --appenv=your-a
 
 The options are processed in this order;
 
- 1. The dockerfile is processed and the env values specified are set and will override the corresponding values set thru system SET/EXPORT command.
+ 1. The Dockerfile is processed and the env values specified are set and will override the corresponding values set thru system SET/EXPORT command.
+
  2. The env file is processed. The values in there will override the previous values.
 
  3. The values from appenv.js are simply passed along to the web app thru the /appenv route (More on this in later sections)
