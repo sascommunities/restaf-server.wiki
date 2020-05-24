@@ -11,6 +11,12 @@ Use SAS Environment Manager to set this in SAS Logon Manager configuration. An e
 
 The application's  Logout code should like as shown below.
 
+```html
+<button id="logout" onclick="logout()">Logout </button>
+```
+
+The logout function will look like this
+
 ```js
   function logout() {
            let url = `${window.location.protocol}//${window.location.host}/${LOGONPAYLOAD.appName}/logout`;
