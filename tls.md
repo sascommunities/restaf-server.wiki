@@ -13,25 +13,23 @@ APPHOST=https://mymachine
 APPPORT=443
 ```
 
-## Cerficates
-
 You must specify one of the following sets
 
-### Set 1: Certificate and key
+## Set 1: Certificate and key
 
 ```ini
 TLS_KEY=path-to-key
 TLS_CERT=path-to-cert
 ```
 
-### Set 2: Specify in pfx format
+## Set 2: Specify in pfx format
 
 ```ini
 TLS_PFX=../certs/sascert/sascert2.pfx
 TLS_PW=rafdemo
 ```
 
-### CA Bundle
+## CA Bundle
 
 Optionally you can also pass in a CA bundle
 

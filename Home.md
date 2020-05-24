@@ -31,6 +31,7 @@ Let us assume that your application directory structure is:
     override.env
     Dockerfile
     appenv.js
+    package.json
 ```
 
 ### Envfile
