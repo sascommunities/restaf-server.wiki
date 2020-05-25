@@ -109,7 +109,7 @@ Build a placeholder appenv.js file with this content
 You then start the server with the following command
 
 ```sh
-npx @sassoftware/restaf-server  --env=./override.env --docker=./DockerFile --appenv=./appenv.js
+npx @sassoftware/restaf-server  --env=./override.env --docker=./Dockerfile --appenv=./appenv.js
 ```
 
 The server will start at <http://localhost:8080/viyaapp> (http:{APPHOST}:{APPPORT}/APPNAME).
@@ -132,4 +132,30 @@ async function makeViyaCall () {
             let r = await axios(config);
             return r.data;
         };
+```
+
+## Implicit flow
+
+If you are using implicit flow, then make the following changes to the quick start example.
+
+In the env file:
+
+```ini
+AUTHFLOW=implicit
+CLIENTSECRET=
+CLIENTID= <your implicit flow clientid>
+```
+
+In your index.html parse the url to obtain the token and Viya host url. Below is a simple example of parsing the url.
+
+```js
+function parseUrl(){
+    let hash = window.location.hash;
+    let qa = hash.split('&');
+    return {
+        tokenType: qa[0].split('=')[1],
+        token    : qa[1].split('=')[1],
+        host     : window.location.search.split('=')[1]
+        }
+    }
 ```
