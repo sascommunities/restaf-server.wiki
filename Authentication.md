@@ -16,6 +16,7 @@ Your env file will look something like this:
 ```ini
 APPLOC=./public
 APPENTRY=index.html
+...other settings...
 ```
 
 ## Authorization_code flow
@@ -35,6 +36,15 @@ https://mymachine:433/viyaapp
 
 ```
 
+The env file will look as follows:
+
+```ini
+AUTHFLOW=code
+CLIENTID=someclientid
+CLIENTSECRET=someclientsecret
+...other settings...
+```
+
 ## Implicit Flow
 
 Set the redirect as follows:
@@ -46,6 +56,29 @@ Examples:
 
 http://localhost:5000/viyaapp/callback
 
-https://mymachibe:433/viyaapp/callback
+https://mymachine:433/viyaapp/callback
 
+```
+
+Then env file will look as follows:
+
+```ini
+AUTHFLOW=implicit
+CLIENTSECRET=
+CLIENTID=someclientsecret
+...other settings...
+```
+
+In your index.html parse the url to obtain the token and Viya host url. Below is a simple example of parsing the url.
+
+```js
+function parseUrl(){
+    let hash = window.location.hash;
+    let qa = hash.split('&');
+    return {
+        tokenType: qa[0].split('=')[1],
+        token    : qa[1].split('=')[1],
+        host     : window.location.search.split('=')[1]
+        }
+    }
 ```
