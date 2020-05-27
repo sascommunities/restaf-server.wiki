@@ -43,7 +43,7 @@ The configurations are specified using an env file and Dockerfile. The configura
 
 2. env file
 
-The standard env file is shown below with embedded notes. These values are set as environment variables during initialization.
+The standard env file is shown below with embedded notes. These values of the ENV command in the docker file are set as environment variables during initialization.
 
 ### Step 3.1:  Dockerfile
 
@@ -115,7 +115,7 @@ APPENV=appenv.js
 
 ### Setting thru environment variables
 
-Another option is to preset some or all of the configurations using the environment variables. A good candidate for this approach are is VIYA_SERVER.
+Another option is to preset some or all of the configurations using the environment variables. A good candidate for this approach is VIYA_SERVER.
 
 ## Setting application specific configurations
 
