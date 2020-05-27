@@ -19,9 +19,11 @@ The logout function will look like this
 
 ```js
   function logout() {
-           let url = `${window.location.protocol}//${window.location.host}/${LOGONPAYLOAD.appName}/logout`;
+           let url = `${window.location.protocol}//${window.location.host}/${appName}/logout`;
            window.location.replace(url);
        }
 ```
+
+See the documentation on appenv route on how to get the value of appName.
 
 This will invoke the logout route in restaf-server. At the end of the processing the user will be given an option to re logon on or exit.
