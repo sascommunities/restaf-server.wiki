@@ -7,7 +7,7 @@ During development the hot module replacement that comes with create-react-app f
 After the setup described below, the app can be displayed with HMR as follows:
 
 ```json
-    "dev": "node dev --env=dev.env --docker=Dockerfile --appenv=appenv.js",
+    "dev": "node dev --env=.env --docker=Dockerfile --appenv=appenv.js",
 ```
 
 1. Invoke the app as usual. This will start the viya-server.
@@ -16,18 +16,7 @@ After the setup described below, the app can be displayed with HMR as follows:
 
 These are the steps to upgrade your app built with create-react-app
 
-## Step 1: appenv.js
-
-In appenv.js add these lines:
-
-```js
-process.env.REACT_APP_APPNAME = process.env.APPNAME;
-process.env.REACT_APP_TARGET  = `http://${process.env.APPHOST}:${process.env.APPPORT}`;
-```
-
-This sets environment variables for the create-react-app.
-
-## Step2: dev.js
+## Step 1: dev.js
 
 Create a js file in the root directory of your project. Cut and paste the code below into it.The name of the file is whatever you want. For this document assume that the name dev.js
 
@@ -62,9 +51,10 @@ function getCustomHandler () {
 
 This adds a new route to the app server.
 
-## Step 3: setupProxy.js
+## Step 2: Setup proxy - setupProxy.js
 
-Install http-proxy-middleware and add this file to your application src directory. This allows create-react-app server to proxy to the application server started thru restaf-server.
+1. Install http-proxy-middleware
+2. Create setupProxy.js file in the src directory and set the code as shown below.  This allows create-react-app server to proxy to the application server started thru restaf-server.
 
 ```js
 const { createProxyMiddleware } = require('http-proxy-middleware');
@@ -79,69 +69,55 @@ module.exports = function(app) {
 };
 ```
 
-## Step 4: dev.html
+## Step 3: dev.html
 
-Add this dev.html file to the public directory. Replace APPNAME with the name of your app(ex: ORAPP)
+Add this dev.html file to the public directory. Replace {APPNAME} with the name of your app(ex: ORAPP)
 
 ```html
 <!DOCTYPE html>
-<!--
-  ~ /* ------------------------------------------------------------------------------------
-  ~  * Copyright (c) SAS Institute Inc.
-  ~  *  Licensed under the Apache License, Version 2.0 (the "License");
-  ~  * you may not use this file except in compliance with the License.
-  ~  * You may obtain a copy of the License at
-  ~  *
-  ~  * http://www.apache.org/licenses/LICENSE-2.0
-  ~  *
-  ~  *  Unless required by applicable law or agreed to in writing, software
-  ~  * distributed under the License is distributed on an "AS IS" BASIS,
-  ~  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~  * See the License for the specific language governing permissions and
-  ~ * limitations under the License.
-  ~ ----------------------------------------------------------------------------------------*/
-  ~
-  -->
-
 <html lang="en">
-
   <head>
-
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  
-    <!-- App specific functions -->
-
-    <script type="text/javascript" src="/APPNAME/appenv"></script>
-    <script type="text/javascript" src="/APPNAME/user"></script>
     <script>
-      function setup() {
-        document.getElementById('head').innerHTML= `Hi ${USER_NAME}. Now run npm start to develop and test your app.`;
-        let url = `${window.location.protocol}//${window.location.host}/${LOGONPAYLOAD.appName}/develop`;
-        window.location.replace(url);
-      }
+        let url = `${window.location.protocol}//${window.location.host}/{APPNAME}/develop`;
+        window.location.href = url;
     </script>
   </head>
 
-  <body onload="setup()">
-    <h1 id="head"></h1>
+  <body>
   </body>
 
 </html>
 
 ```
 
-## Step 5: dev.env
+## Step 4: .env file
 
-1. Make a copy of  your env file and name it dev.env.
+1. Make a copy of  your env file and name it .env
 2. Change the APPENTRY to dev.html
+3. Add these two lines to the .env file
 
-## Step 6: Changes to package.json
+```env
+process.env.REACT_APP_APPNAME = <your-appname>
+process.env.REACT_APP_TARGET  = <your-apphost>:<your appport>
 
-update your package.json file to have this script.
+Example:
+process.env.REACT_APP_APPNAME=ORAPP;
+process.env.REACT_APP_TARGET=http://localhost:5000
+```
+
+## Step 5: Changes to package.json
+
+Update your package.json file to have this script.
 
 ```sh
-    "dev": "node dev --env=dev.env --docker=Dockerfile --appenv=appenv.js",
+    "dev": "node dev --env=.env --docker=Dockerfile --appenv=appenv.js",
+```
+
+## Step 7: Optional changes to index.html
+
+Recommend that the script tags for appenv be coded as follows:
+
+```html
+<script type="text/javascript" src="/%REACT_APP_APPNAME%/appenv"></script>
 ```
