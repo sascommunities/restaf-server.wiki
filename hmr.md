@@ -18,7 +18,7 @@ These are the steps to upgrade your app built with create-react-app
 
 ## Step 1: dev.js
 
-Create a js file in the root directory of your project. Cut and paste the code below into it.The name of the file is whatever you want. For this document assume that the name dev.js
+Create a js file in the root directory of your project. Cut and paste the code below into it.The name of the file is whatever you want. For this document assume that the name dev.js. Also change the placeholder {APPNAME} to your APPNAME(ex: ORAPP)
 
 ```js
 let rafserver = require ('@sassoftware/restaf-server');
@@ -29,7 +29,7 @@ function getCustomHandler () {
     let handler = [
         {
             method: ['GET'],
-            path  : `/APPNAME/develop`,/* rep APPNAME wiht your appname -- ex: ORAPP */
+            path  : `/{APPNAME}/develop`,/* rep APPNAME with your appname -- ex: ORAPP */
             config: {
                 auth   : false,
                 cors   : true,
@@ -94,16 +94,17 @@ Add this dev.html file to the public directory. Replace {APPNAME} with the name 
 ## Step 4: .env file
 
 1. Make a copy of  your env file and name it .env
-2. Change the APPENTRY to dev.html
-3. Add these two lines to the .env file
+2. Change APPENTRY to dev.html
+3. Change APPLOC to ./public
+4. Add these two lines to the .env file
 
 ```env
-process.env.REACT_APP_APPNAME = <your-appname>
-process.env.REACT_APP_TARGET  = <your-apphost>:<your appport>
+REACT_APP_APPNAME = <your-appname>
+REACT_APP_TARGET  = <your-apphost>:<your appport>
 
 Example:
-process.env.REACT_APP_APPNAME=ORAPP;
-process.env.REACT_APP_TARGET=http://localhost:5000
+REACT_APP_APPNAME=ORAPP
+REACT_APP_TARGET=http://localhost:5000
 ```
 
 ## Step 5: Changes to package.json
