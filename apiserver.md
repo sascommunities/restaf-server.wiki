@@ -14,31 +14,36 @@ The required skills are:
 2. A basic understanding of REST API
 
 If this approach gets sufficient interest from the community, it can be extended with features like:  
-    1. Accept yaml defintion of the REST API(API First Process)
-    2. Better validation using [Joi](https://joi.dev/)
-    3. Return user friendly error messages
-    4. Logging
-    6. And probably a lot more
+
+- Accept yaml defintion of the REST API(API First Process)
+- Better validation using [Joi](https://joi.dev/)
+- Return user friendly error messages
+- Logging
+- And probably a lot more
 
 ## `Benefits of using this package`
 
 1. Define your api end points using javascript
 2. Authentication
-    1. Accepts a valid Viya token
-    2. If called from an authenticated browser session it will get a token from Viya
-    3. By design it does not support client credentials(userid, password) - since 1 and 2 are the more common use cases.
-3. In your handler (where you process the request) you will have access to a context object that has the following:
-    2. The current valid token
-    2. All the standard http artifacts - path, query, payload, headers etc..
-    3. You can use all the cool features of [hapi server](https://hapi.dev/api/?v=20.0.3)
-4. Access the REST end points via swagger, web applications and any scripting environment.
-5. Deploy the server in a docker container
-6. The starter example has the following end points to jump start your development. These cover some basic scenarios.
+    - Accepts a valid Viya token
+    - If called from an authenticated browser session it will get a token from Viya
+    - By design it does not support client credentials(userid, password) - since 1 and 2 are the more common use cases.
 
-    1. Cas actions
-    2. Casl statements
-    3. Compute service with the user-supplied code
-    4. Specific program saved in the "server". In this example the code is in a file on the api server, but in a real deployment this code will be in some repository
+3. In your handler (where you process the request) you will have access to a context object that has the following:
+
+    - The current valid token
+    - All the standard http artifacts - path, query, payload, headers etc..
+    - You can use all the cool features of [hapi server](https://hapi.dev/api/?v=20.0.3)
+    - Access the REST end points via swagger, web applications and any scripting environment.
+
+4. Deploy the server in a docker container
+
+5. The start r example has the following end points to jump start your development. These cover some basic scenarios.
+
+    - Cas actions
+    - Casl statements
+    - Compute service with the user-supplied code
+    - Specific program saved in the "server". In this example the code is in a file on the api server, but in a real deployment this code will be in some repository
 
 ## `Why is there js in the name?`
 
@@ -125,7 +130,7 @@ To run the server under nodejs debugger issue this commad
 npm run debug
 ```
 
-## Now try it out using swagger, POSTMAN or applications
+## Now try it out using swagger, Postman or applications
 
 ### `Swagger`
 
@@ -264,14 +269,6 @@ async function run (req,h) {
 
 };
 ```
-
-### `Server information`
-
-host(viya server url)  - Access via process.env.VIYA_SERVER
-
-### `Caching`
-
-While the underlying framework is capable of supporting caching in memory I would like to hold off on discussing this capability at this point of development since REST API's are supposed to be stateless.
 
 ### `Returning results`
 
