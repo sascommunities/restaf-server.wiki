@@ -164,6 +164,31 @@ These are just recommendations to make it easier for others to follow your logic
 - Name the handler the same as the route where possible.
 - Export all the handlers thru index.html
 
+### Adding a  REST API endpoint
+
+Add your new endpoint to the route array in api.js.
+
+The very basic form is:
+
+```js
+{
+    method: ['GET'],/* can be one or more of these GET,PUT,POST
+    path: `${appName}/PARAMS`,
+    options: {
+        handler: handlers.yourhandler,
+        description: 'Some description',
+        notes: 'Some notes',
+        tags: ['api'],  
+        validate: { an optional object for validating request and response}
+    }
+}
+```
+
+Please see the documentation on routes [here](https://hapi.dev/tutorials/routing/?lang=en_US) on how to specify route and PARAM.
+For validation see [here](https://hapi.dev/tutorials/validation/?lang=en_US). This will allow for a lot of the verification to occcur before the handler is invoked.
+
+> For POST and PUT please use the validate object. This allows the swaggerUI to display proper prompts for the user
+
 ### `Quick Overview of handlers`
 
 Each handler will look like this:
