@@ -130,6 +130,15 @@ To run the server under nodejs debugger issue this commad
 npm run debug
 ```
 
+### `Running as a container`
+
+Edit docker-compose.yaml file and set the appropriate values.
+Then run this command:
+
+```sh
+docker-compose up
+```
+
 ## Now try it out using swagger, Postman or applications
 
 ### `Swagger`
