@@ -1,6 +1,7 @@
 # viya-apiserverjs - Jump start a REST api server for your SAS Viya programs
 
-This package is targeted towards SAS Viya users/teams interested in making their SAS Viya programs available via a REST API interface.
+The target audience is SAS Viya users/teams interested in making their SAS Viya programs available via a REST API interface.
+Note that the design allows users to call any SAS Viya REST API.
 
 The figure below is an overview.
 ![viya-apiserverjs](https://github.com/sassoftware/restaf-server/blob/main/images/viya-apiserverjs.png)
@@ -11,7 +12,7 @@ The required skills are:
     - You will define your API as a javascript object
     - All your handlers are written in nodejs
 
-2. A basic understanding of REST API
+2. A basic understanding of REST API and in particular [SAS REST APIs](https://developer.sas.com/apis/rest/)
 
 If this approach gets sufficient interest from the community, it can be extended with features like:  
 
@@ -78,9 +79,9 @@ Now switch to the project directory, complete the configurations below and use t
 
 ## `Configuring the default setup`
 
-> Please see <https://github.com/sassoftware/restaf/wiki/usefulTips> to configure your Viya Server to allow user applications to access SAS Viya REST APIs
+> Please see [Useful Tips](https://github.com/sassoftware/restaf/wiki/usefulTips) to configure your Viya Server. These configurations will allow your applications to access SAS Viya from both from the api server and web applications.
 
-As always you have to do some setup thru the .env and Dockerfile in the project directory.
+As always you have to do some setup thru the .env and Dockerfile in the project directory. See the .env file for documentation on the other configurations.
 
 To get going I recommend the following:
 
@@ -329,6 +330,15 @@ npm test
 ## `Swagger configuration`
 
 The swagger.json file is used to configure swagger-ui. I do not understand all the options one can set. For this initial release the minimal set seems to work.
+
+## Processing of .env file
+
+The order in which the processing:
+
+1. Read Dockerfile and create environment variables for all ENV fields.
+2. Read .env file and create or override the environment variables.
+
+You can choose to set the environment variables using your system's SET command. In this case do not set the values in .env file or Dockerfile.
 
 ## Other useful information
 
