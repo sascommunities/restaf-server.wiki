@@ -1,10 +1,10 @@
-# viya-apiserverjs - Jump start a REST api server for your SAS Viya programs
+# create-viya-api:  Jump start a REST api server for your SAS Viya programs
 
 The target audience is SAS Viya users/teams interested in making their SAS Viya programs available via a REST API interface.
 Note that the design allows users to call any SAS Viya REST API.
 
 The figure below is an overview.
-![viya-apiserverjs](https://github.com/sassoftware/restaf-server/blob/main/images/viya-apiserverjs.png)
+![create-viya-api](https://github.com/sassoftware/restaf-server/blob/main/images/viya-apiserverjs.png)
 
 The required skills are:
 
@@ -46,11 +46,6 @@ If this approach gets sufficient interest from the community, it can be extended
     - Compute service with the user-supplied code
     - Specific program saved in the "server". In this example the code is in a file on the api server, but in a real deployment this code will be in some repository
 
-## `Why is there js in the name?`
-
-I developed this package using nodejs - my go-to hammer to solve all the world's problems :-)
-But maybe some one will be motivated to do one in Python or Go - so that we could have viya-api-server-go and viya-api-server-python -  to satisfy everyone.
-
 ## `Creating the project`
 
 Please make sure you have the latest LTS version of nodejs.
@@ -68,14 +63,14 @@ Now switch to the project directory, complete the configurations below and use t
 
 ## `Key references`
 
-1. [@sassoftware/restaf and @sassoftware/restaflib](https://github.com/@sassoftware/restaf) - these are libraries designed to simplify accessing SAS Viya from your handlers.
+1. [@sassoftware/restaf and @sassoftware/restaflib](https://github.com/@sassoftware/restaf) - these are libraries designed to simplify accessing SAS Viya using REST APIs
+2. [@sassoftware/viya-apiserverjs](https://github.com/@sassoftware/restaf-server) - is the api server that handles all the traffic
 
 ### `Background links`
 
 1. [hapi](https://hapi.dev/)  - the underlying nodejs based web server.
-2. [hapi-swagger](https://www.npmjs.com/package/hapi-swagger) - for defining routes and accessing swagger
-3. [@sassoftware/viya-apiserverjs](https://github.com/@sassoftware/restaf-server) - is the api server built using hapi.
-4. [SAS Viya REST API](https://developer.sas.com/apis/rest/)
+2. [hapi-swagger](https://www.npmjs.com/package/hapi-swagger) - plugin for defining routes and accessing swagger
+3. [SAS Viya REST API](https://developer.sas.com/apis/rest/)
 
 ## `Configuring the default setup`
 
