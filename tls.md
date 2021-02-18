@@ -4,15 +4,29 @@ restaf-server can be configured to support TLS.
 
 This is accomplished by the following configurations
 
-    Make sure VIYA_SERVER is set as https://....
+Make sure VIYA_SERVER is set as https://....
 
-    Also make sure that one of the redirects for your clientid is https://{APPHOST}/{APPNAME} (ex: https://localhost/viyademo)
+Also make sure that the redirects for your clientid is https://{APPHOST}{APPPORT}/{your-redirect-endpoint}
+Some examples:
+- https://localhost:5000/viyaapp
+- https://localhost:5001/myapi/logon 
+
+## Chrome Browser Settings
+
+This causes more headaches than one would expect :-( 
+
+1. Set the SAMESITE settings to Default. (Note: Make sure SAMESITE in Dockerfiles is None,secure)
+2. You might have to set this flag to enabled to allow Chrome to accept unsigned certificate from the api server(if that is the setting)
+`Allow invalid certificates for resources loaded from localhost.`
+
+At this time, I do not have any information on the other browsers.
 
 ## APPHOST
 
 Use https when specifying the APPHOST and APPORT as shown below.
 
 ```ini
+
 APPHOST=https://mymachine
 APPPORT=443
 ```
@@ -43,7 +57,7 @@ Optionally you can also pass in a CA bundle
 TLS_CABUNDLE=path-to-your-ca-bundle
 ```
 
-## Creating sel-signed certificate
+## Creating self-signed certificate
 
 Before you do that contact your IT to see if they have some standard process to obtain certificates.
 
