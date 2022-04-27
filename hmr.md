@@ -1,5 +1,5 @@
 # Integration with create-react-app
-
+** Obsolete **
 This section is for users developing applications using create-react-app and restaf-server.
 
 During development the hot module replacement that comes with create-react-app framework is a life saver. With a few minimal modifications you can enable your app for HMR and still make all the REST API calls to Viya.

@@ -1,12 +1,11 @@
 # Introduction
-
-restaf-server is an app server designed for rapid development and deployment of SAS Viya applications. restaf-server uses [hapijs](https://hapi.dev/) to do all the heavy lifting. restaf-server takes advantage of the great configurabilty of hapijs.
+viya-appserverjs is an app server designed for rapid development and deployment of SAS Viya applications. The server uses [hapijs](https://hapi.dev/) to do all the heavy lifting. viya-appserverjs takes advantage of the great configurabilty of hapijs.
 
 The key features are:
 
 1. Supports authentication  using authorization_code flow and implicit flow
 2. Supports serving up static content
-3. Can be extended with custom routes
+3. Can be extended with custom routes (suggest using @sassoftware/viya-apiserverjs for this)
 4. Supports TLS
 
 ## Basic Steps
@@ -17,7 +16,7 @@ The key features are:
 4. Start the server with a simple command
 
 ```sh
-npx @sassoftware/restaf-server  --env=your-env-envfile --docker=your-Dockerfile --appenv=your-appenv.js-file
+npx @sassoftware/viya-appserverjs  --env=your-env-envfile --docker=your-Dockerfile --appenv=your-appenv.js-file
 ```
 
 >Please visit [Getting Started](https://github.com/sassoftware/restaf-server/wiki/GettingStarted) to develop your application server with minimal effort.

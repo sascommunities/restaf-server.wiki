@@ -8,7 +8,7 @@ This section explains how to setup your app server using a simple example. A typ
       index.html
       css/
       lib/
-    override.env
+    .env
     Dockerfile
     appenv.js
     package.json
@@ -59,10 +59,14 @@ COPY . .
 EXPOSE 8080
 ENV APPHOST=0.0.0.0
 
+# By default the server assumes you are using authorization_code flow for OAUTH
+ENV AUTHFLOW=code
+
 ENV SAMESITE=None,false
 
 # You can specify the values in env file(see below) here
-# Caution: If you build containers, do not specify anything that might be a security violation(ex: your viya server)
+# Caution: If you build containers, do not specify anything that might be a security violation(ex: your viya server url)
+# in the Dockerfile.
 
 ```
 
@@ -75,8 +79,6 @@ Use this file for configurations that might change more often. After testing you
 # Viya server
 VIYA_SERVER=http(s)://your-viya-server
 
-# OAUTHFLOW -  clientid - code|implicit
-AUTHFLOW=code
 
 # Get these from your administrator
 CLIENTID=appc
@@ -105,7 +107,7 @@ APPLOC=./public
 # On successful authentication this entry will be displayed in the browser
 APPENTRY=index.html
 
-# The js object returned from APPENV will be available as APPENV js variable in your js
+# The js object returned from APPENV will be available as APPENV js variable in your html js
 APPENV=appenv.js
 
 # TLS Support

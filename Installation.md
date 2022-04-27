@@ -1,29 +1,17 @@
 # Installation
 
-
-The app server is designed as a cli giving the user the following options. In all these cases the invocation of the server is as follows:
-
-```sh
-npx @sassoftware/restaf-server  --env=./override.env --docker=./Dockerfile --appenv=./appenv.js
-```
-
-## Option 1 - recommended
+## Installing the server
 
 Install the server as part of your application repository
 
 ```shell
-npm install @sassoftware/restaf-server
+npm install @sassoftware/viya-appserverjs
 ```
 
-## Option 2
+## Starting the app server
 
-Install it globally on the server as a cli.
+The app server is designed as a cli. Use npx as follows:  
 
-```shell
-npm install @sassoftware/restaf-server -g
+```sh
+npx @sassoftware/viya-appserverjs  --env=./override.env --docker=./Dockerfile --appenv=./appenv.js
 ```
-
-## Option 3
-
-Use the npx command without pre-installing the software. This is not a recommend approach except for quick testing.
-
