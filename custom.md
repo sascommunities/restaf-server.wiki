@@ -1,5 +1,6 @@
 # Custom routes
 
+**obsolete**
 restaf-server routes can be extended with custom routes.
 Create a new entry (app.js) and start the server with the following command
 

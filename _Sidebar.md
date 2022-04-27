@@ -5,7 +5,6 @@
 - [Authentication][Authentication]
 - [appenv Route][appenv]
 - [TLS support][tls]
-- [Custom Routes][custom]
 - [Logout support][logout]
 - [API server for users][apiserver]
 

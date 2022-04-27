@@ -1,4 +1,5 @@
 # Integration with create-react-app
+
 ** Obsolete **
 This section is for users developing applications using create-react-app and restaf-server.
 
