@@ -7,7 +7,6 @@
 - [TLS support][tls]
 - [Custom Routes][custom]
 - [Logout support][logout]
-- [As Proxy server in create-react-app][hmr]
 - [API server for users][apiserver]
 
 [GettingStarted]: https://github.com/sassoftware/restaf-server/wiki/GettingStarted
