@@ -1,7 +1,7 @@
 # Custom routes
 
 **obsolete**
-restaf-server routes can be extended with custom routes.
+viya-appserverjs routes can be extended with custom routes.
 Create a new entry (app.js) and start the server with the following command
 
 ```shell
@@ -12,7 +12,7 @@ node app --env=overrides.env --docker=Dockerfile --appenv=appenv.js
 
 ```js
 
-let restafServer = require('@sassoftware/restaf-server');
+let restafServer = require('@sassoftware/viya-appserverjs');
 
 let customRoutes = getCustomRoutes();
 restafServer.icli(customRoutes)
@@ -26,7 +26,7 @@ function getCustomRoutes() {
 ## Example
 
 ```js
-let restafServer = require('@sassoftware/restaf-server');
+let restafServer = require('@sassoftware/viya-appserverjs');
 
 let customRoutes = getCustomRoutes();
 restafServer.icli(customRoutes)

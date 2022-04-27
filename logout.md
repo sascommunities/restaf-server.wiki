@@ -26,4 +26,4 @@ The logout function will look like this
 
 See the documentation on appenv route on how to get the value of appName.
 
-This will invoke the logout route in restaf-server. At the end of the processing the user will be given an option to re logon on or exit.
+This will invoke the logout route in viya-appserverjs. At the end of the processing the user will be given an option to re logon on or exit.

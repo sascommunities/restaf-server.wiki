@@ -22,7 +22,7 @@ This section explains how to setup your app server using a simple example. A typ
 4. Start the server with a simple command
 
 ```sh
-npx @sassoftware/restaf-server  --env=your-env-envfile --docker=your-Dockerfile --appenv=your-appenv.js-file
+npx @sassoftware/viya-appserverjs  --env=your-env-envfile --docker=your-Dockerfile --appenv=your-appenv.js-file
 ```
 
 ## Step 1:  Build your app
@@ -135,7 +135,7 @@ Build a placeholder appenv.js file with this content
 Start the server with the following command
 
 ```sh
-npx @sassoftware/restaf-server  --env=./override.env --docker=./Dockerfile --appenv=./appenv.js
+npx @sassoftware/viya-appserverjs  --env=./override.env --docker=./Dockerfile --appenv=./appenv.js
 ```
 
 In the example the server will start at <http://localhost:8080/viyaapp>

@@ -1,6 +1,6 @@
 # Authentication
 
-restaf-server can be used in the following modes:
+viya-appserverjs can be used in the following modes:
 
    1. As a web server for static assets with no authentication
 

@@ -1,6 +1,6 @@
 # TLS Support
 
-restaf-server can be configured to support TLS.
+viya-appserverjs can be configured to support TLS.
 
 This is accomplished by the following configurations
 
